@@ -23,7 +23,7 @@ Build:
 Run in development mode (the API is served at `http://localhost:8080/v1`):
 
 ```powershell
-.\mvnw.cmd -pl exercise-catalogue-rest -am compile io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:dev
+.\mvnw.cmd -pl exercise-catalogue-api -am compile io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:dev
 ```
 
 Automated tests will be added later.

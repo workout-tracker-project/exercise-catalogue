@@ -10,8 +10,8 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>exercise-catalogue-cdi</module>
-        <module>exercise-catalogue-rest</module>
+        <module>exercise-catalogue-api</module>
+        <module>exercise-catalogue-services</module>
     </modules>
 
     <properties>
