@@ -31,4 +31,4 @@ Automated tests will be added later.
 ## Related links
 
 - [Project documentation](docs/)
-- [Workout Sessions repository](https://github.com/prpo-proj/workout-sessions)
+- [Workout Sessions repository](https://github.com/workout-tracker-project/workout-sessions)
