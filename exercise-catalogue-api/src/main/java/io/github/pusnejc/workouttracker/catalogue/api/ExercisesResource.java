@@ -6,11 +6,8 @@ import java.util.UUID;
 import io.github.pusnejc.workouttracker.catalogue.api.model.Exercise;
 import io.github.pusnejc.workouttracker.catalogue.api.model.ExercisePage;
 import io.github.pusnejc.workouttracker.catalogue.services.ExerciseService;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 
 @ApplicationScoped 
 public class ExercisesResource implements ExercisesApi {
@@ -24,7 +21,7 @@ public class ExercisesResource implements ExercisesApi {
 
     @Override
     public Exercise getExercise(UUID catalogueExerciseId) {
-        return toDto(exerciseService.getExerciseById(catalogueExerciseId));
+        return toDto(exerciseService.getExercise(catalogueExerciseId));
     }
 
     @Override

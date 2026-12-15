@@ -26,7 +26,7 @@ class InMemoryExerciseService implements ExerciseService {
     }
 
     @Override
-    public Exercise getExerciseById(UUID id) {
+    public Exercise getExercise(UUID id) {
         Exercise exercise = exercisesById.get(id);
         if (exercise == null) {
             throw new ExerciseNotFoundException(id);
