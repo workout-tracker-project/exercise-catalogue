@@ -6,6 +6,6 @@ import io.github.pusnejc.workouttracker.catalogue.services.model.Exercise;
 import io.github.pusnejc.workouttracker.catalogue.services.model.ExercisePage;
 
 public interface ExerciseService {
-    Exercise getExerciseById(UUID id);
+    Exercise getExercise(UUID id);
     ExercisePage getExercises(String nameFilter, int limit, int offset);
 }
