@@ -20,10 +20,18 @@ Build:
 .\mvnw.cmd clean verify
 ```
 
+Start the local PostgreSQL database (requires Docker):
+
+```powershell
+docker compose -f deployment/docker-compose.yaml up -d
+```
+
+When the service starts, Liquibase creates the schema and seeds the exercises if they don't exist yet. To stop the database, run `docker compose -f deployment/docker-compose.yaml down` (add `-v` to also delete its data).
+
 Run in development mode (the API is served at `http://localhost:8080/v1`):
 
 ```powershell
-.\mvnw.cmd -pl exercise-catalogue-api -am compile io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:dev
+.\mvnw.cmd quarkus:dev
 ```
 
 Automated tests will be added later.
