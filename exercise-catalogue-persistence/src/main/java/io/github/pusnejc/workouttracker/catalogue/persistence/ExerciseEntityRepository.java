@@ -13,6 +13,11 @@ public class ExerciseEntityRepository implements PanacheRepositoryBase<ExerciseE
         if (nameFilter == null) {
             return find("order by lower(name), id");
         }
-        return find("lower(name) like ?1 order by lower(name), id", "%" + nameFilter.toLowerCase(Locale.ROOT) + "%");
+        return find("lower(name) like ?1 escape '!' order by lower(name), id",
+                "%" + escapeLike(nameFilter.toLowerCase(Locale.ROOT)) + "%");
+    }
+
+    private static String escapeLike(String value) {
+        return value.replace("!", "!!").replace("%", "!%").replace("_", "!_");
     }
 }
