@@ -29,7 +29,8 @@ public class JpaExerciseDao implements ExerciseDao {
     @Override
     public ExercisePage findPage(String nameFilter, int limit, int offset) {
         PanacheQuery<ExerciseEntity> query = exerciseEntityRepository.findByNameContaining(nameFilter);
-        List<ExerciseEntity> items = query.range(offset, offset + limit - 1).list();
+        int lastIndex = (int) Math.min((long) offset + limit - 1, Integer.MAX_VALUE);
+        List<ExerciseEntity> items = query.range(offset, lastIndex).list();
         long total = query.count();
         return new ExercisePage(items.stream().map(this::toDomain).toList(), limit, offset, (int) total);
     }
