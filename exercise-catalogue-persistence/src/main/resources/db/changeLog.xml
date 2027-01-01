@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1-create-exercise-table" author="pusnejc">
+        <createTable tableName="exercise">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="TEXT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2-seed-exercises" author="pusnejc">
+        <insert tableName="exercise">
+            <column name="id" value="65dcd12e-08f0-4b53-b757-5b89a13816df"/>
+            <column name="name" value="Barbell Bench Press"/>
+        </insert>
+        <insert tableName="exercise">
+            <column name="id" value="2a73c8c3-525d-4e01-af2c-1a3b7e182961"/>
+            <column name="name" value="Dumbbell Bench Press"/>
+        </insert>
+        <insert tableName="exercise">
+            <column name="id" value="346f8b36-650b-4fc3-8c85-a89984773ca5"/>
+            <column name="name" value="Barbell Romanian Deadlift"/>
+        </insert>
+        <insert tableName="exercise">
+            <column name="id" value="87d854e4-fc7e-4ea4-a9b6-295f88e193b0"/>
+            <column name="name" value="Hack Squat"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

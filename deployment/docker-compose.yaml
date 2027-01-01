@@ -1,0 +1,22 @@
+name: exercise-catalogue
+
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: exercise-catalogue-postgres
+    environment:
+      POSTGRES_DB: exercise_catalogue
+      POSTGRES_USER: exercise_catalogue
+      POSTGRES_PASSWORD: exercise_catalogue
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - exercise-catalogue-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exercise_catalogue -d exercise_catalogue"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  exercise-catalogue-data:
