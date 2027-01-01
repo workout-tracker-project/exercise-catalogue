@@ -42,6 +42,36 @@ Run the unit tests (they mock storage, so they don't need the database):
 
 GitHub Actions builds the project and runs the tests on every pull request. A pull request can only be merged into `main` when they pass.
 
+## Run in Docker
+
+The image can run without Java or Maven. Run the commands from the project root.
+
+Start the database:
+
+```powershell
+docker compose -f deployment/docker-compose.yaml up -d --wait
+```
+
+Build the image (Maven runs inside the build stage, tests are skipped because CI runs them):
+
+```powershell
+docker build -f deployment/Dockerfile -t exercise-catalogue .
+```
+
+Or pull the published image instead:
+
+```powershell
+docker pull pusnejc/exercise-catalogue:latest
+```
+
+Run it in the database's network (use `pusnejc/exercise-catalogue:latest` as the last argument for the pulled image):
+
+```powershell
+docker run --rm --name exercise-catalogue -p 8080:8080 --network exercise-catalogue_default -e QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://postgres:5432/exercise_catalogue exercise-catalogue
+```
+
+The API is then served at `http://localhost:8080/v1`. `--network exercise-catalogue_default` joins the network Docker Compose created for the database, where the database is reachable as `postgres`; inside a container, `localhost` would be the container itself. Any setting from `application.properties` can be overridden the same way with an environment variable, for example `QUARKUS_DATASOURCE_PASSWORD`. Stop the container with `Ctrl+C`.
+
 ## Ownership
 
 Maintained by [pusnejc](https://github.com/pusnejc).
