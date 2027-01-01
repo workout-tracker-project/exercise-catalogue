@@ -14,7 +14,7 @@ The Exercise Catalogue service provides the shared list of exercises. When loggi
 
 Requires Java 25. Maven is provided through the wrapper.
 
-Build:
+Build and run all tests:
 
 ```powershell
 .\mvnw.cmd clean verify
@@ -34,7 +34,17 @@ Run in development mode (the API is served at `http://localhost:8080/v1`):
 .\mvnw.cmd quarkus:dev
 ```
 
-Automated tests will be added later.
+Run the unit tests (they mock storage, so they don't need the database):
+
+```powershell
+.\mvnw.cmd test
+```
+
+GitHub Actions builds the project and runs the tests on every pull request. A pull request can only be merged into `main` when they pass.
+
+## Ownership
+
+Maintained by [pusnejc](https://github.com/pusnejc).
 
 ## Related links
 
