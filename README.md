@@ -88,7 +88,13 @@ az postgres flexible-server start --resource-group workout-tracker --name exerci
 az container start --resource-group workout-tracker --name exercise-catalogue
 ```
 
-The API is then served at `http://exercise-catalogue-pusnejc.gefbd5fgb5cjatgj.denmarkeast.azurecontainer.io:8080/v1`.
+The API is then served at `http://exercise-catalogue-pusnejc.gefbd5fgb5cjatgj.denmarkeast.azurecontainer.io:8080/v1`. If the container instance has been recreated, the hostname can change; look up the current one with:
+
+```powershell
+az container show --resource-group workout-tracker --name exercise-catalogue --query ipAddress.fqdn -o tsv
+```
+
+and use `http://<hostname>:8080/v1`.
 
 Stop them again:
 
